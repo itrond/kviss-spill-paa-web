@@ -113,7 +113,12 @@ figure.thumb figcaption { display: none; }
 .image-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .image-choice { position: relative; border-radius: var(--r); background: var(--surface); border: 2px solid var(--line); padding: 0; overflow: hidden; text-align: left; cursor: pointer; }
 .image-choice figure.img { margin: 0; border-radius: 0; }
-.image-choice figure.img img { aspect-ratio: 1; object-fit: cover; max-height: none; }
+/* Hele bildet, aldri beskåret, og like høye celler som skaleres med skjermhøyden
+   så hele oppgaven får plass uten rulling. Med navnevalg under (bildepar) trengs
+   mer plass til resten. */
+.image-grid { --cell: clamp(110px, calc((100svh - 330px) / 2), 320px); }
+.image-grid.with-pool { --cell: clamp(90px, calc((100svh - 500px) / 2), 280px); }
+.image-choice figure.img img { width: 100%; height: var(--cell); aspect-ratio: auto; object-fit: contain; max-height: none; background: #000; }
 .image-choice figcaption { display: none; }
 .image-choice .letter { position: absolute; left: 8px; top: 8px; z-index: 1; background: rgba(6, 8, 15, 0.8); }
 .image-choice .caption { padding: 8px 10px; font-weight: 700; font-size: 15px; }
@@ -144,7 +149,9 @@ figure.thumb figcaption { display: none; }
 .pair { cursor: pointer; }
 .pair.active { border-color: var(--yellow); }
 .pair .pair-target { color: var(--yellow); font-weight: 800; }
-.image-choice.pair .pair-target { display: block; padding: 8px 10px; }
+.image-choice.pair .pair-target { display: block; padding: 5px 10px; font-size: 15px; }
+.chips-pool.two { display: grid; grid-template-columns: 1fr 1fr; }
+.chips-pool.two .chip-btn { padding: 8px 10px; font-size: 15px; line-height: 1.2; }
 .pair.filled .pair-target { color: var(--text); }
 .arrow { color: var(--faint); }
 .row.cat { flex-wrap: wrap; }

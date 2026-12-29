@@ -129,8 +129,8 @@ export function pairs(p: Play, answer: Answer): HTMLElement {
   const lefts: (string | HTMLElement)[] = p.kind === 'bildepar' ? (p.items ?? []).map((it) => figure(it.image) ?? '') : (p.lefts ?? []);
   const match: (number | null)[] = lefts.map(() => null);
   let active = 0;
-  const rows = el('div', { class: p.kind === 'bildepar' ? 'image-grid' : 'rows' });
-  const pool = el('div', { class: 'chips-pool' });
+  const rows = el('div', { class: p.kind === 'bildepar' ? 'image-grid with-pool' : 'rows' });
+  const pool = el('div', { class: `chips-pool ${p.kind === 'bildepar' ? 'two' : ''}` });
   const go = button('Svar', () => answer({ match: [...match] }), 'btn');
   const info = el('p', { class: 'hint' });
   const nextActive = () => {
